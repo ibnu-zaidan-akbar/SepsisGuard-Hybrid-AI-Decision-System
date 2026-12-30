@@ -10,10 +10,32 @@ const outfit = Outfit({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://sepsis-ai-decision.vercel.app");
+
+const SITE_TITLE = "SepsisGuard — Hybrid AI Decision System";
+const SITE_DESCRIPTION =
+  "Sistem keputusan klinis hybrid untuk deteksi dini sepsis menggunakan qSOFA clinical reasoning dan XGBoost machine learning.";
+
 export const metadata: Metadata = {
-  title: "SepsisGuard — Hybrid AI Decision System",
-  description:
-    "Sistem keputusan klinis hybrid untuk deteksi dini sepsis menggunakan qSOFA clinical reasoning dan XGBoost machine learning.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "SepsisGuard",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
